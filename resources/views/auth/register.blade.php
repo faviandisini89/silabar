@@ -1,30 +1,68 @@
 @extends('layouts.guest')
 @section('title', 'Daftar Peminjam')
 @section('content')
-<div class="auth-page">
-    <div class="auth-container" style="max-width: 520px;">
-        <!-- Top Nav / Kembali ke Beranda & Logo -->
-        <div class="auth-top">
-            <a href="{{ route('root') }}" class="back-link">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                Kembali ke Beranda
-            </a>
-            <div class="brand-badge">
-                {!! \App\Support\Icon::logo(28) !!}
+<div class="auth-split-shell">
+    <aside class="auth-brand-panel">
+        <div class="auth-brand-top">
+            <a href="{{ route('root') }}" class="auth-brand-logo">
+                {!! \App\Support\Icon::logo(30) !!}
                 <span>SILABAR</span>
+            </a>
+        </div>
+
+        <div class="auth-brand-copy">
+            <h1>Pendaftaran Akun Peminjam</h1>
+            <p>Daftarkan identitas mahasiswa, dosen, atau unit kegiatan Anda untuk meminjam fasilitas dan peralatan kampus.</p>
+
+            <div class="auth-feature-list">
+                <div class="auth-feature-item">
+                    {!! \App\Support\Icon::svg('cal', 18) !!}
+                    <div>
+                        <b>Cek Ketersediaan Real-Time</b>
+                        <span>Jadwal reservasi dan stok fisik diperbarui otomatis per rentang tanggal.</span>
+                    </div>
+                </div>
+                <div class="auth-feature-item">
+                    {!! \App\Support\Icon::svg('qr', 18) !!}
+                    <div>
+                        <b>Serah Terima Berbasis Tiket QR</b>
+                        <span>Cukup tunjukkan kode QR di loket sarpras untuk verifikasi pengambilan barang.</span>
+                    </div>
+                </div>
+                <div class="auth-feature-item">
+                    {!! \App\Support\Icon::svg('check', 18) !!}
+                    <div>
+                        <b>Riwayat &amp; Status Transparan</b>
+                        <span>Pantau tenggat pengembalian, perpanjangan, dan catatan kondisi secara langsung.</span>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Card Form Register Utama -->
-        <div class="auth-card-clean">
+        <div style="font-size:12px; color:#64748B;">
+            &copy; {{ date('Y') }} Bagian Sarana &amp; Prasarana Kampus
+        </div>
+    </aside>
+
+    <main class="auth-form-panel">
+        <div class="auth-container" style="max-width: 520px;">
+            <div class="auth-top">
+                <a href="{{ route('root') }}" class="back-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    Kembali ke Beranda
+                </a>
+                <button class="ibtn" type="button" data-theme-toggle aria-label="Ganti tema">{!! \App\Support\Icon::svg('moon') !!}</button>
+            </div>
+
+            <div class="auth-card-clean">
             <div class="auth-header">
                 <h2>Daftar Akun Peminjam</h2>
                 <p>Buat akun baru untuk mulai meminjam barang dan fasilitas kampus secara mandiri.</p>
             </div>
 
-            <div class="tabs">
-                <a href="{{ route('login') }}" class="tab-item">Masuk</a>
-                <a class="tab-item on">Daftar sebagai peminjam</a>
+            <div class="auth-tab-toggle">
+                <a href="{{ route('login') }}" class="auth-tab-btn">Masuk</a>
+                <span class="auth-tab-btn active">Daftar Akun Baru</span>
             </div>
 
             @include('partials.flash')
@@ -97,7 +135,8 @@
                 </button>
             </form>
         </div>
-    </div>
+        </div>
+    </main>
 </div>
 @endsection
 

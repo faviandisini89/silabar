@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Jakarta
-      ANALYTICS_TOKEN: ${ANALYTICS_TOKEN:-ganti-dengan-token-rahasia}
+      ANALYTICS_TOKEN: ${ANALYTICS_TOKEN:0918273645}
       DATABASE_URL: ${ANALYTICS_DATABASE_URL:-sqlite:////data/database.sqlite}
     volumes:
       - ./database:/data

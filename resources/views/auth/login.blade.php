@@ -1,30 +1,68 @@
 @extends('layouts.guest')
 @section('title', 'Masuk')
 @section('content')
-<div class="auth-page">
-    <div class="auth-container">
-        <!-- Navigasi ke Beranda -->
-        <div class="auth-top">
-            <a href="{{ route('root') }}" class="back-link">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                Beranda SILABAR
-            </a>
-            <div class="brand-badge">
-                {!! \App\Support\Icon::logo(28) !!}
+<div class="auth-split-shell">
+    <aside class="auth-brand-panel">
+        <div class="auth-brand-top">
+            <a href="{{ route('root') }}" class="auth-brand-logo">
+                {!! \App\Support\Icon::logo(30) !!}
                 <span>SILABAR</span>
+            </a>
+        </div>
+
+        <div class="auth-brand-copy">
+            <h1>Peminjaman Inventaris Kampus</h1>
+            <p>Masuk menggunakan akun kampus terdaftar untuk mengajukan peminjaman alat praktikum, memantau persetujuan, dan mengakses tiket QR loket.</p>
+
+            <div class="auth-feature-list">
+                <div class="auth-feature-item">
+                    {!! \App\Support\Icon::svg('cal', 18) !!}
+                    <div>
+                        <b>Cek Ketersediaan Real-Time</b>
+                        <span>Jadwal reservasi dan stok fisik diperbarui otomatis per rentang tanggal.</span>
+                    </div>
+                </div>
+                <div class="auth-feature-item">
+                    {!! \App\Support\Icon::svg('qr', 18) !!}
+                    <div>
+                        <b>Serah Terima Berbasis Tiket QR</b>
+                        <span>Cukup tunjukkan kode QR di loket sarpras untuk verifikasi pengambilan barang.</span>
+                    </div>
+                </div>
+                <div class="auth-feature-item">
+                    {!! \App\Support\Icon::svg('check', 18) !!}
+                    <div>
+                        <b>Riwayat &amp; Status Transparan</b>
+                        <span>Pantau tenggat pengembalian, perpanjangan, dan catatan kondisi secara langsung.</span>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Kartu Form Login -->
-        <div class="auth-card-clean">
+        <div style="font-size:12px; color:#64748B;">
+            &copy; {{ date('Y') }} Bagian Sarana &amp; Prasarana Kampus
+        </div>
+    </aside>
+
+    <main class="auth-form-panel">
+        <div class="auth-container">
+            <div class="auth-top">
+                <a href="{{ route('root') }}" class="back-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    Beranda SILABAR
+                </a>
+                <button class="ibtn" type="button" data-theme-toggle aria-label="Ganti tema">{!! \App\Support\Icon::svg('moon') !!}</button>
+            </div>
+
+            <div class="auth-card-clean">
             <div class="auth-header">
                 <h2>Portal Masuk</h2>
                 <p>Gunakan akun kampus terdaftar Anda untuk mengakses layanan peminjaman.</p>
             </div>
 
-            <div class="tabs">
-                <a class="tab-item on">Masuk</a>
-                <a href="{{ route('register') }}" class="tab-item">Daftar Peminjam Baru</a>
+            <div class="auth-tab-toggle">
+                <span class="auth-tab-btn active">Masuk</span>
+                <a href="{{ route('register') }}" class="auth-tab-btn">Daftar Akun Baru</a>
             </div>
 
             @include('partials.flash')
@@ -68,7 +106,8 @@
                 </button>
             </form>
         </div>
-    </div>
+        </div>
+    </main>
 </div>
 @endsection
 

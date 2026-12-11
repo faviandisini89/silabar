@@ -6,7 +6,7 @@
     <section class="panel c5">
         <div class="ph"><h3>Data barang</h3><span class="sp"></span><a class="btn sm" href="{{ route('staff.inventory') }}">Kembali</a></div>
         @if ($item->photo_path)
-            <div style="margin-bottom:16px;border-radius:var(--rad);overflow:hidden;border:1px solid var(--border)">
+            <div style="margin-bottom:16px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line)">
                 <img src="{{ asset('storage/'.$item->photo_path) }}" alt="{{ $item->name }}" style="width:100%;height:180px;object-fit:cover;display:block">
             </div>
         @endif

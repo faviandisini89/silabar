@@ -16,12 +16,11 @@
     <!-- Bar Pengumuman Operasional -->
     <div class="landing-top-notice">
         <div class="container-inner" style="display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12.5px; padding:8px 24px;">
-            <div style="display:flex; align-items:center; gap:8px;">
-                <span class="pulse-dot"></span>
-                <span><b>Loket Pelayanan Sarpras:</b> Gedung Fasilitas Bersama Lt. 1 | Buka: Senin – Jumat (08.00 – 16.00 WIB)</span>
+            <div>
+                <b>Loket Pelayanan Sarpras:</b> Gedung Fasilitas Bersama Lt. 1 · Senin – Jumat (08.00 – 16.00 WIB)
             </div>
             <div style="color:var(--muted); font-size:12px;">
-                Layanan Terpadu Sarana & Prasarana
+                Bagian Sarana &amp; Prasarana
             </div>
         </div>
     </div>
@@ -51,47 +50,52 @@
         </div>
     </header>
 
-    <!-- Header / Pencarian Hero -->
-    <section class="landing-hero-institutional">
-        <div class="container-inner">
-            <div class="hero-badge-tag">Portal Layanan Inventaris Akademik</div>
-            <h1>Peminjaman Peralatan & Sarana Kampus</h1>
-            <p>
-                Akses katalog barang praktikum, audio-visual, perangkat keras, dan perlengkapan kegiatan mahasiswa secara transparan dengan ketersediaan stok fisik yang diperbarui setiap saat.
-            </p>
+    <!-- Header / Split Editorial Hero + Bento Metrics -->
+    <section class="hero-editorial">
+        <div class="hero-split">
+            <div>
+                <h1>Peminjaman Peralatan &amp; Sarana Kampus</h1>
+                <p class="hero-lead">
+                    Cek ketersediaan unit praktikum, audio-visual, dan perlengkapan kegiatan mahasiswa langsung dari data inventaris loket.
+                </p>
 
-            <!-- Search Bar Fungsional -->
-            <form action="{{ route('root') }}#katalog" method="GET" class="hero-search-box">
-                <div class="search-input-wrap">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted); flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="text" name="q" value="{{ $search ?? '' }}" placeholder="Cari nama barang, kode SKU, atau proyektor, kamera, mikrofon..." class="search-field">
+                <!-- Search Bar Fungsional -->
+                <form action="{{ route('root') }}#katalog" method="GET" class="hero-search-box">
+                    <div class="search-input-wrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted); flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" name="q" value="{{ $search ?? '' }}" placeholder="Cari proyektor, kamera, mikrofon, atau kode SKU..." class="search-field">
+                    </div>
+                    @if (!empty($categoryFilter))
+                        <input type="hidden" name="kategori" value="{{ $categoryFilter }}">
+                    @endif
+                    <button type="submit" class="btn pri" style="padding:10px 22px; font-weight:700;">Cari Barang</button>
+                </form>
+            </div>
+
+            <!-- Bento Live Snapshot -->
+            <div class="hero-bento">
+                <div class="bento-tile featured">
+                    <div>
+                        <span class="bento-label" style="display:block; margin-bottom:6px;">Unit Siap Dipinjam Hari Ini</span>
+                        <b class="bento-val">{{ $stat['ready_units'] }}</b>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:12px; font-weight:600; color:#CBD5E1;">Status Stok</div>
+                        <div style="font-size:12px; color:#94A3B8; margin-top:4px;">Loket Sarpras Lt. 1</div>
+                    </div>
                 </div>
-                @if (!empty($categoryFilter))
-                    <input type="hidden" name="kategori" value="{{ $categoryFilter }}">
-                @endif
-                <button type="submit" class="btn pri" style="padding:10px 22px; font-weight:700;">Cari Barang</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Ringkasan Data Operasional -->
-    <section class="landing-stats-wrap">
-        <div class="landing-stats-grid">
-            <div class="landing-stat-item">
-                <b>{{ $stat['total_items'] }}</b>
-                <span>Jenis Barang Terdaftar</span>
-            </div>
-            <div class="landing-stat-item">
-                <b>{{ $stat['ready_units'] }}</b>
-                <span>Unit Siap Dipinjam Hari Ini</span>
-            </div>
-            <div class="landing-stat-item">
-                <b>{{ $stat['running_loans'] }}</b>
-                <span>Peminjaman Aktif</span>
-            </div>
-            <div class="landing-stat-item">
-                <b>{{ $stat['returned_loans'] }}</b>
-                <span>Transaksi Sukses Selesai</span>
+                <div class="bento-tile tint">
+                    <span class="bento-label">Jenis Barang Terdaftar</span>
+                    <b class="bento-val" style="color:var(--pri);">{{ $stat['total_items'] }}</b>
+                </div>
+                <div class="bento-tile">
+                    <span class="bento-label">Peminjaman Aktif</span>
+                    <b class="bento-val">{{ $stat['running_loans'] }}</b>
+                </div>
+                <div class="bento-tile" style="grid-column: span 2; flex-direction:row; align-items:center;">
+                    <span class="bento-label">Transaksi Sukses Selesai</span>
+                    <b class="bento-val" style="font-size:24px;">{{ $stat['returned_loans'] }}</b>
+                </div>
             </div>
         </div>
     </section>
@@ -127,7 +131,7 @@
 
         <!-- Grid Barang -->
         @if ($items->isEmpty())
-            <div class="panel" style="text-align:center; padding:54px 20px; border-radius:28px;">
+            <div class="panel" style="text-align:center; padding:48px 24px; border-radius:var(--r-lg);">
                 <p style="font-size:16px; font-weight:700; color:var(--ink); margin-bottom:6px;">Tidak ada barang yang cocok</p>
                 <p style="font-size:13.5px; color:var(--muted);">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
             </div>
@@ -172,6 +176,16 @@
                                     <span class="meta-label">Ruang Simpan</span>
                                     <span class="meta-val">{{ $item['location'] }}</span>
                                 </div>
+                                @php($pct = $item['total_stock'] > 0 ? min(100, round(($item['avail_now'] / $item['total_stock']) * 100)) : 0)
+                                <div class="stock-bar-wrap" style="grid-column: span 2;">
+                                    <div class="stock-bar-head">
+                                        <span>Rasio Ketersediaan</span>
+                                        <span>{{ $pct }}%</span>
+                                    </div>
+                                    <div class="stock-bar">
+                                        <div class="stock-bar-fill {{ $item['is_ready'] ? '' : 'empty-fill' }}" style="width: {{ $pct }}%;"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -198,44 +212,44 @@
             <p>Patuhi ketentuan berikut demi kelancaran inventarisasi dan pemerataan pemanfaatan fasilitas kampus.</p>
         </div>
 
-        <div class="sop-grid">
-            <div class="sop-card">
-                <div class="sop-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div class="sop-bento">
+            <div class="sop-bento-card wide">
+                <div class="sop-num">01</div>
+                <div>
+                    <h4>Hak &amp; Identitas Peminjam</h4>
+                    <p>Peminjaman hanya dapat diajukan oleh mahasiswa, dosen, atau tenaga kependidikan aktif. Akun harus bebas dari tanggungan denda keterlambatan atau unit rusak sebelumnya.</p>
                 </div>
-                <h4>1. Hak & Identitas Peminjam</h4>
-                <p>Peminjaman hanya dapat diajukan oleh mahasiswa, dosen, atau tenaga kependidikan aktif. Akun harus bebas dari tanggungan denda keterlambatan atau unit rusak sebelumnya.</p>
             </div>
 
-            <div class="sop-card">
-                <div class="sop-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <div class="sop-bento-card">
+                <div class="sop-num">02</div>
+                <div>
+                    <h4>Batas Jadwal &amp; Reservasi</h4>
+                    <p>Pilih rentang tanggal pemakaian di katalog. Barang berstatus verifikasi akan ditinjau petugas loket sesuai keperluan akademik Anda.</p>
                 </div>
-                <h4>2. Batas Jadwal & Reservasi</h4>
-                <p>Pengajuan dilakukan melalui sistem dengan memilih rentang tanggal pemakaian. Untuk barang praktikum berstatus verifikasi, petugas loket akan meninjau keperluan akademik Anda.</p>
             </div>
 
-            <div class="sop-card">
-                <div class="sop-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+            <div class="sop-bento-card dark">
+                <div class="sop-num">03</div>
+                <div>
+                    <h4>Verifikasi Tiket QR di Loket</h4>
+                    <p>Tunjukkan tiket digital QR Code dari ponsel Anda ke petugas loket sarpras saat pengambilan. Petugas memindai barcode unit fisik dan mencatat serah terima secara otomatis.</p>
                 </div>
-                <h4>3. Verifikasi Tiket QR di Loket</h4>
-                <p>Saat pengambilan barang, tunjukkan tiket digital QR Code dari ponsel Anda ke petugas loket sarpras. Petugas akan memindai barcode unit fisik dan mencatat serah terima.</p>
             </div>
 
-            <div class="sop-card">
-                <div class="sop-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div class="sop-bento-card wide">
+                <div class="sop-num">04</div>
+                <div>
+                    <h4>Pengembalian &amp; Kondisi Fisik</h4>
+                    <p>Barang wajib dikembalikan sesuai tenggat waktu yang ditentukan. Kerusakan atau kehilangan komponen akan dikenakan biaya perbaikan atau penggantian sesuai tarif inventaris.</p>
                 </div>
-                <h4>4. Pengembalian & Kondisi Fisik</h4>
-                <p>Barang wajib dikembalikan sesuai tenggat waktu yang ditentukan. Kerusakan atau kehilangan komponen akan dikenakan biaya perbaikan atau penggantian sesuai tarif inventaris.</p>
             </div>
         </div>
     </section>
 
     <!-- Informasi Loket & Bantuan -->
     <section id="lokasi" class="landing-section" style="border-top:1px solid var(--line); padding-bottom:70px;">
-        <div class="panel" style="padding:36px; border-radius:30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;">
+        <div class="panel" style="padding:32px; border-radius:var(--r-lg); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;">
             <div style="max-width:600px;">
                 <h3 style="font-size:20px; font-weight:700; color:var(--ink); margin-bottom:8px;">Butuh Bantuan atau Pengajuan Khusus?</h3>
                 <p style="font-size:14px; color:var(--muted); line-height:1.6; margin:0;">
