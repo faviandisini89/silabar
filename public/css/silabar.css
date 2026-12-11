@@ -3558,72 +3558,65 @@ a.btn:hover {
   }
 }
 
-/* Onboarding Tutorial Modal */
-.tour-step-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 16px 0 20px;
-}
-
-.tour-step-card {
-  background: var(--panel2);
-  border: 1px solid var(--line);
+/* Interactive Spotlight Tour */
+.tour-spotlight {
+  position: fixed;
+  z-index: 95;
   border-radius: var(--r-md);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  border: 2px solid var(--pri);
+  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.58), 0 0 0 4px rgba(15, 118, 110, 0.25);
+  pointer-events: none;
+  transition: top 0.25s cubic-bezier(0.16, 1, 0.3, 1), left 0.25s cubic-bezier(0.16, 1, 0.3, 1), width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.tour-step-card.is-active {
-  background: var(--pri-l);
-  border-color: var(--pri);
-}
-
-.tour-step-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.tour-step-num {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--r-sm);
+.tour-popover {
+  position: fixed;
+  z-index: 96;
+  width: min(350px, calc(100vw - 24px));
   background: var(--panel);
   border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-float);
+  transition: top 0.25s cubic-bezier(0.16, 1, 0.3, 1), left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tour-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tour-pop-badge {
+  font-size: 11.5px;
+  font-weight: 700;
   color: var(--pri);
-  font-size: 12px;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+  background: var(--pri-l);
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
 }
 
-.tour-step-card.is-active .tour-step-num {
-  background: var(--pri);
-  color: var(--on-pri);
-  border-color: var(--pri);
-}
-
-.tour-step-card h4 {
-  font-size: 14px;
+.tour-popover h4 {
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--ink);
-  margin: 0;
+  margin: 0 0 6px;
 }
 
-.tour-step-card p {
-  font-size: 12.5px;
+.tour-popover p {
+  font-size: 13.5px;
   line-height: 1.55;
   color: var(--muted);
-  margin: 0;
+  margin: 0 0 16px;
 }
 
-@media (max-width: 640px) {
-  .tour-step-list {
-    grid-template-columns: 1fr;
-  }
+.tour-pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }

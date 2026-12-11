@@ -77,57 +77,20 @@
     </section>
 </div>
 
-<!-- Tutorial Penggunaan Pertama Kali -->
-<div class="ov hidden" id="onboardingOverlay" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
-    <div class="modal wide" style="max-width:720px;">
-        <div class="mh">
-            <div style="flex:1">
-                <h3 id="onboardingTitle">Panduan Singkat Peminjaman Barang</h3>
-                <div class="muted sm">Ikuti 4 langkah berikut untuk mengajukan dan mengambil barang di loket sarpras.</div>
-            </div>
-            <button type="button" class="ibtn" id="closeOnboarding" aria-label="Tutup panduan">{!! \App\Support\Icon::svg('x') !!}</button>
-        </div>
-
-        <div class="tour-step-list">
-            <div class="tour-step-card is-active" data-tour-step="1">
-                <div class="tour-step-head">
-                    <span class="tour-step-num">01</span>
-                    <h4>Pilih Jadwal &amp; Cari Barang</h4>
-                </div>
-                <p>Buka menu <b>Katalog</b>, tentukan tanggal dan jam pemakaian, lalu klik <b>Tambah</b> pada barang yang ingin dipinjam.</p>
-            </div>
-            <div class="tour-step-card" data-tour-step="2">
-                <div class="tour-step-head">
-                    <span class="tour-step-num">02</span>
-                    <h4>Isi Tujuan &amp; Ajukan</h4>
-                </div>
-                <p>Pada panel <b>Keranjang peminjaman</b>, tuliskan keperluan peminjaman lalu klik <b>Periksa dan ajukan</b> untuk validasi stok otomatis.</p>
-            </div>
-            <div class="tour-step-card" data-tour-step="3">
-                <div class="tour-step-head">
-                    <span class="tour-step-num">03</span>
-                    <h4>Persetujuan &amp; Tiket QR</h4>
-                </div>
-                <p>Barang bertanda hijau langsung disetujui otomatis; bertanda kuning ditinjau Petugas. Tiket QR tersedia di menu <b>Tiket saya</b>.</p>
-            </div>
-            <div class="tour-step-card" data-tour-step="4">
-                <div class="tour-step-head">
-                    <span class="tour-step-num">04</span>
-                    <h4>Ambil &amp; Kembalikan di Loket</h4>
-                </div>
-                <p>Tunjukkan <b>QR Tiket</b> ke Petugas loket saat serah terima dan kembalikan tepat waktu agar <i>Trust Score</i> tetap tinggi.</p>
-            </div>
-        </div>
-
-        <div class="row wrap" style="justify-content:space-between; border-top:1px solid var(--line); padding-top:16px;">
-            <label class="check-row" style="font-size:13px; color:var(--muted);">
-                <input type="checkbox" id="onboardingDontShow" checked>
-                <span>Jangan tampilkan otomatis lagi</span>
-            </label>
-            <div class="row">
-                <button type="button" class="btn" id="dismissOnboarding">Mengerti</button>
-                <a class="btn pri" href="{{ route('catalog') }}" id="startBorrowBtn">Buka Katalog Sekarang</a>
-            </div>
+<!-- Interactive Spotlight Tour -->
+<div class="tour-spotlight hidden" id="tourSpotlight" aria-hidden="true"></div>
+<div class="tour-popover hidden" id="tourPopover" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="tour-pop-head">
+        <span class="tour-pop-badge" id="tourBadge">Langkah 1 dari 4</span>
+        <button type="button" class="ibtn" id="tourClose" style="width:28px;height:28px;" aria-label="Tutup panduan">{!! \App\Support\Icon::svg('x', 15) !!}</button>
+    </div>
+    <h4 id="tourTitle"></h4>
+    <p id="tourDesc"></p>
+    <div class="tour-pop-foot">
+        <button type="button" class="btn sm ghost" id="tourSkip">Lewati</button>
+        <div class="row" style="gap:6px;">
+            <button type="button" class="btn sm" id="tourPrev">Kembali</button>
+            <button type="button" class="btn sm pri" id="tourNext">Lanjut</button>
         </div>
     </div>
 </div>
@@ -137,42 +100,120 @@
 <script>
 (function () {
     var key = 'silabar-onboarding-v1-{{ $user->id }}';
-    var ov = document.getElementById('onboardingOverlay');
+    var spot = document.getElementById('tourSpotlight');
+    var pop = document.getElementById('tourPopover');
+    var badge = document.getElementById('tourBadge');
+    var titleEl = document.getElementById('tourTitle');
+    var descEl = document.getElementById('tourDesc');
+    var prevBtn = document.getElementById('tourPrev');
+    var nextBtn = document.getElementById('tourNext');
+    var skipBtn = document.getElementById('tourSkip');
+    var closeBtn = document.getElementById('tourClose');
     var openBtn = document.getElementById('openOnboarding');
-    var closeBtn = document.getElementById('closeOnboarding');
-    var dismissBtn = document.getElementById('dismissOnboarding');
-    var startBtn = document.getElementById('startBorrowBtn');
-    var dontShow = document.getElementById('onboardingDontShow');
-    if (!ov) return;
+    if (!spot || !pop) return;
 
-    function openGuide() {
-        ov.classList.remove('hidden');
+    var steps = [
+        {
+            sel: '.hero .btn.sun',
+            title: '1. Mulai Ajukan Peminjaman',
+            desc: 'Klik tombol ini untuk membuka Katalog, memilih tanggal pemakaian, dan memasukkan barang ke keranjang.'
+        },
+        {
+            sel: '#side .nav a[href="{{ route('catalog') }}"]',
+            title: '2. Pilih Barang & Isi Tujuan',
+            desc: 'Di halaman Katalog, klik Tambah pada barang yang tersedia, lalu isi tujuan peminjaman di keranjang sebelah kanan.'
+        },
+        {
+            sel: '.hero a[href="{{ route('loans.index') }}"]',
+            title: '3. Cek Persetujuan & Tiket QR',
+            desc: 'Setelah diajukan, klik tombol ini untuk memantau status pengajuan dan membuka QR Tiket saat mengambil barang di loket.'
+        },
+        {
+            sel: '[data-pop="pop-bell"]',
+            title: '4. Pantau Notifikasi & Tenggat',
+            desc: 'Kabar persetujuan dan pengingat pengembalian muncul di ikon lonceng ini. Kembalikan tepat waktu agar Trust Score tetap tinggi.'
+        }
+    ];
+
+    var idx = 0;
+
+    function isVisible(el) {
+        if (!el) return false;
+        var r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.right > 0 && r.left < window.innerWidth;
     }
 
-    function closeGuide(savePref) {
-        ov.classList.add('hidden');
-        if (savePref && (!dontShow || dontShow.checked)) {
-            try { localStorage.setItem(key, '1'); } catch (e) {}
+    function positionStep() {
+        var s = steps[idx];
+        badge.textContent = 'Langkah ' + (idx + 1) + ' dari ' + steps.length;
+        titleEl.textContent = s.title;
+        descEl.textContent = s.desc;
+        prevBtn.style.display = idx === 0 ? 'none' : '';
+        nextBtn.textContent = idx === steps.length - 1 ? 'Selesai' : 'Lanjut';
+
+        var target = document.querySelector(s.sel);
+        var pad = 6;
+        var pw = pop.offsetWidth || 340;
+        var ph = pop.offsetHeight || 180;
+
+        if (isVisible(target)) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            var r = target.getBoundingClientRect();
+            spot.classList.remove('hidden');
+            spot.style.top = (r.top - pad) + 'px';
+            spot.style.left = (r.left - pad) + 'px';
+            spot.style.width = (r.width + pad * 2) + 'px';
+            spot.style.height = (r.height + pad * 2) + 'px';
+
+            var top = r.bottom + 14;
+            if (top + ph > window.innerHeight - 12) {
+                top = Math.max(12, r.top - ph - 14);
+            }
+            var left = Math.min(Math.max(12, r.left), window.innerWidth - pw - 12);
+            pop.style.top = top + 'px';
+            pop.style.left = left + 'px';
+            pop.style.transform = 'none';
+        } else {
+            spot.classList.add('hidden');
+            pop.style.top = '50%';
+            pop.style.left = '50%';
+            pop.style.transform = 'translate(-50%, -50%)';
         }
+    }
+
+    function startTour() {
+        idx = 0;
+        pop.classList.remove('hidden');
+        positionStep();
+    }
+
+    function endTour() {
+        spot.classList.add('hidden');
+        pop.classList.add('hidden');
+        try { localStorage.setItem(key, '1'); } catch (e) {}
     }
 
     try {
         if (!localStorage.getItem(key)) {
-            openGuide();
+            setTimeout(startTour, 300);
         }
     } catch (e) {}
 
-    if (openBtn) openBtn.addEventListener('click', openGuide);
-    if (closeBtn) closeBtn.addEventListener('click', function () { closeGuide(true); });
-    if (dismissBtn) dismissBtn.addEventListener('click', function () { closeGuide(true); });
-    if (startBtn) startBtn.addEventListener('click', function () { closeGuide(true); });
-    ov.addEventListener('mousedown', function (e) {
-        if (e.target === ov) closeGuide(true);
+    if (openBtn) openBtn.addEventListener('click', startTour);
+    if (closeBtn) closeBtn.addEventListener('click', endTour);
+    if (skipBtn) skipBtn.addEventListener('click', endTour);
+    prevBtn.addEventListener('click', function () {
+        if (idx > 0) { idx--; positionStep(); }
+    });
+    nextBtn.addEventListener('click', function () {
+        if (idx < steps.length - 1) { idx++; positionStep(); }
+        else { endTour(); }
+    });
+    window.addEventListener('resize', function () {
+        if (!pop.classList.contains('hidden')) positionStep();
     });
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !ov.classList.contains('hidden')) {
-            closeGuide(true);
-        }
+        if (e.key === 'Escape' && !pop.classList.contains('hidden')) endTour();
     });
 })();
 </script>
