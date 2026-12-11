@@ -1,5 +1,5 @@
-# Gunakan image resmi PHP 8.2 dengan Apache
-FROM php:8.2-apache
+# Gunakan image resmi PHP 8.4 dengan Apache (sesuai syarat PHP ^8.3 Laravel 13)
+FROM php:8.4-apache
 
 # Install dependencies sistem yang diperlukan Laravel (termasuk SQLite & PostgreSQL)
 RUN apt-get update && apt-get install -y \

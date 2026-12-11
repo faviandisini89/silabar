@@ -1,0 +1,51 @@
+<?php
+
+return [
+    'accepted' => ':attribute harus disetujui.',
+    'boolean' => ':attribute harus bernilai benar atau salah.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'date' => ':attribute bukan format tanggal yang valid.',
+    'email' => ':attribute harus berupa alamat email yang valid.',
+    'exists' => ':attribute yang dipilih tidak ditemukan.',
+    'image' => ':attribute harus berupa file gambar.',
+    'in' => ':attribute yang dipilih tidak valid.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'max' => [
+        'file' => 'Ukuran :attribute maksimal :max kilobyte.',
+        'numeric' => ':attribute maksimal bernilai :max.',
+        'string' => ':attribute maksimal :max karakter.',
+    ],
+    'mimes' => ':attribute harus berformat: :values.',
+    'min' => [
+        'numeric' => ':attribute minimal bernilai :min.',
+        'string' => ':attribute minimal harus :min karakter.',
+    ],
+    'between' => [
+        'numeric' => ':attribute harus antara :min sampai :max.',
+        'string' => ':attribute harus antara :min sampai :max karakter.',
+    ],
+    'numeric' => ':attribute harus berupa angka.',
+    'required' => ':attribute wajib diisi.',
+    'string' => ':attribute harus berupa teks.',
+    'unique' => ':attribute sudah terdaftar. Silakan gunakan yang lain atau masuk dengan akun Anda.',
+
+    'attributes' => [
+        'name' => 'Nama lengkap',
+        'email' => 'Alamat email',
+        'password' => 'Kata sandi',
+        'nim' => 'NIM / NIP',
+        'organization' => 'Organisasi / Prodi',
+        'purpose' => 'Tujuan peminjaman',
+        'reason' => 'Alasan',
+        'note' => 'Catatan',
+        'sku' => 'Kode SKU',
+        'category_id' => 'Kategori',
+        'location_id' => 'Lokasi',
+        'tracking_type' => 'Metode pelacakan',
+        'qty' => 'Jumlah',
+        'max_loan_days' => 'Maksimal hari pinjam',
+        'replacement_value' => 'Nilai penggantian',
+        'photo' => 'Foto barang',
+        'days' => 'Tambahan hari',
+    ],
+];

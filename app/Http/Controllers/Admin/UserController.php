@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\AuditLogger;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class UserController extends Controller
@@ -25,10 +26,11 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:120'], 'email' => ['required', 'email', 'unique:users,email'], 'role' => ['required', Rule::enum(Role::class)],
             'organization' => ['nullable', 'string', 'max:120'], 'nim' => ['nullable', 'string', 'max:40'],
         ]);
-        $user = User::create($d + ['password' => config('silabar.demo_password'), 'trust_score' => 70, 'is_active' => true]);
+        $tempPassword = Str::password(12);
+        $user = User::create($d + ['password' => $tempPassword, 'trust_score' => 70, 'is_active' => true]);
         $audit->log('Menambah pengguna', $user->name, $user->role->value);
 
-        return back()->with('ok', "Pengguna ditambahkan. Kata sandi awal: ".config('silabar.demo_password'));
+        return back()->with('ok', "Pengguna ditambahkan. Kata sandi sementara (simpan sekarang): {$tempPassword}");
     }
 
     public function update(Request $request, User $user, AuditLogger $audit)

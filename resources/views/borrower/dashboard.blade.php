@@ -23,7 +23,11 @@
                     Belum ada tiket aktif. Cari barang yang kamu butuhkan di katalog.
                 @endif
             </p>
-            <div class="row wrap"><a class="btn sun" href="{{ route('catalog') }}">{!! \App\Support\Icon::svg('plus', 16) !!}Ajukan peminjaman</a><a class="btn" href="{{ route('loans.index') }}">Lihat tiket</a></div>
+            <div class="row wrap">
+                <a class="btn sun" href="{{ route('catalog') }}">{!! \App\Support\Icon::svg('plus', 16) !!}Ajukan peminjaman</a>
+                <a class="btn" href="{{ route('loans.index') }}">Lihat tiket</a>
+                <button type="button" class="btn" id="openOnboarding" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.24)">{!! \App\Support\Icon::svg('info', 16) !!}Panduan pinjam</button>
+            </div>
         </div>
         <div class="row" style="gap:12px;position:relative;z-index:1">
             {!! Charts::gauge($user->trust_score, 96) !!}
@@ -72,4 +76,104 @@
         <ul class="feed grow">@forelse ($feed as $n)<li><span class="dt" style="{{ $n->read_at ? 'background:var(--slate)' : '' }}"></span><div><div>{{ $n->data['text'] ?? '' }}</div><div class="xs muted">{{ $n->created_at->diffForHumans() }}</div></div></li>@empty<li class="muted">Belum ada notifikasi.</li>@endforelse</ul>
     </section>
 </div>
+
+<!-- Tutorial Penggunaan Pertama Kali -->
+<div class="ov hidden" id="onboardingOverlay" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="modal wide" style="max-width:720px;">
+        <div class="mh">
+            <div style="flex:1">
+                <h3 id="onboardingTitle">Panduan Singkat Peminjaman Barang</h3>
+                <div class="muted sm">Ikuti 4 langkah berikut untuk mengajukan dan mengambil barang di loket sarpras.</div>
+            </div>
+            <button type="button" class="ibtn" id="closeOnboarding" aria-label="Tutup panduan">{!! \App\Support\Icon::svg('x') !!}</button>
+        </div>
+
+        <div class="tour-step-list">
+            <div class="tour-step-card is-active" data-tour-step="1">
+                <div class="tour-step-head">
+                    <span class="tour-step-num">01</span>
+                    <h4>Pilih Jadwal &amp; Cari Barang</h4>
+                </div>
+                <p>Buka menu <b>Katalog</b>, tentukan tanggal dan jam pemakaian, lalu klik <b>Tambah</b> pada barang yang ingin dipinjam.</p>
+            </div>
+            <div class="tour-step-card" data-tour-step="2">
+                <div class="tour-step-head">
+                    <span class="tour-step-num">02</span>
+                    <h4>Isi Tujuan &amp; Ajukan</h4>
+                </div>
+                <p>Pada panel <b>Keranjang peminjaman</b>, tuliskan keperluan peminjaman lalu klik <b>Periksa dan ajukan</b> untuk validasi stok otomatis.</p>
+            </div>
+            <div class="tour-step-card" data-tour-step="3">
+                <div class="tour-step-head">
+                    <span class="tour-step-num">03</span>
+                    <h4>Persetujuan &amp; Tiket QR</h4>
+                </div>
+                <p>Barang bertanda hijau langsung disetujui otomatis; bertanda kuning ditinjau Petugas. Tiket QR tersedia di menu <b>Tiket saya</b>.</p>
+            </div>
+            <div class="tour-step-card" data-tour-step="4">
+                <div class="tour-step-head">
+                    <span class="tour-step-num">04</span>
+                    <h4>Ambil &amp; Kembalikan di Loket</h4>
+                </div>
+                <p>Tunjukkan <b>QR Tiket</b> ke Petugas loket saat serah terima dan kembalikan tepat waktu agar <i>Trust Score</i> tetap tinggi.</p>
+            </div>
+        </div>
+
+        <div class="row wrap" style="justify-content:space-between; border-top:1px solid var(--line); padding-top:16px;">
+            <label class="check-row" style="font-size:13px; color:var(--muted);">
+                <input type="checkbox" id="onboardingDontShow" checked>
+                <span>Jangan tampilkan otomatis lagi</span>
+            </label>
+            <div class="row">
+                <button type="button" class="btn" id="dismissOnboarding">Mengerti</button>
+                <a class="btn pri" href="{{ route('catalog') }}" id="startBorrowBtn">Buka Katalog Sekarang</a>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
+
+@push('scripts')
+<script>
+(function () {
+    var key = 'silabar-onboarding-v1-{{ $user->id }}';
+    var ov = document.getElementById('onboardingOverlay');
+    var openBtn = document.getElementById('openOnboarding');
+    var closeBtn = document.getElementById('closeOnboarding');
+    var dismissBtn = document.getElementById('dismissOnboarding');
+    var startBtn = document.getElementById('startBorrowBtn');
+    var dontShow = document.getElementById('onboardingDontShow');
+    if (!ov) return;
+
+    function openGuide() {
+        ov.classList.remove('hidden');
+    }
+
+    function closeGuide(savePref) {
+        ov.classList.add('hidden');
+        if (savePref && (!dontShow || dontShow.checked)) {
+            try { localStorage.setItem(key, '1'); } catch (e) {}
+        }
+    }
+
+    try {
+        if (!localStorage.getItem(key)) {
+            openGuide();
+        }
+    } catch (e) {}
+
+    if (openBtn) openBtn.addEventListener('click', openGuide);
+    if (closeBtn) closeBtn.addEventListener('click', function () { closeGuide(true); });
+    if (dismissBtn) dismissBtn.addEventListener('click', function () { closeGuide(true); });
+    if (startBtn) startBtn.addEventListener('click', function () { closeGuide(true); });
+    ov.addEventListener('mousedown', function (e) {
+        if (e.target === ov) closeGuide(true);
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !ov.classList.contains('hidden')) {
+            closeGuide(true);
+        }
+    });
+})();
+</script>
+@endpush

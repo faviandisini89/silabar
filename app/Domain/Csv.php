@@ -50,7 +50,14 @@ final class Csv
     public static function build(array $rows): string
     {
         return implode("\n", array_map(function ($r) {
-            return implode(',', array_map(fn ($v) => '"'.str_replace('"', '""', (string) ($v ?? '')).'"', $r));
+            return implode(',', array_map(function ($v) {
+                $s = (string) ($v ?? '');
+                if ($s !== '' && in_array($s[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+                    $s = "'".$s;
+                }
+
+                return '"'.str_replace('"', '""', $s).'"';
+            }, $r));
         }, $rows));
     }
 }
