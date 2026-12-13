@@ -79,9 +79,9 @@
                         <span class="bento-label" style="display:block; margin-bottom:6px;">Unit Siap Dipinjam Hari Ini</span>
                         <b class="bento-val">{{ $stat['ready_units'] }}</b>
                     </div>
-                    <div style="text-align:right;">
-                        <div style="font-size:12px; font-weight:600; color:#CBD5E1;">Status Stok</div>
-                        <div style="font-size:12px; color:#94A3B8; margin-top:4px;">Loket Sarpras Lt. 1</div>
+                    <div class="bento-meta-right" style="text-align:right;">
+                        <div style="font-size:12.5px; font-weight:700; color:#FFFFFF;">Stok tersedia di Sarpras</div>
+                        <div style="font-size:12px; color:#CCFBF1; margin-top:4px;">Loket Sarpras Lt. 1</div>
                     </div>
                 </div>
                 <div class="bento-tile tint">

@@ -3337,19 +3337,19 @@ a.btn:hover {
 
 .bento-tile.featured {
   grid-column: span 2;
-  background: #0F172A;
-  color: #F8FAFC;
-  border-color: #1E293B;
+  background: var(--pri);
+  color: #FFFFFF;
+  border-color: var(--pri-d);
   flex-direction: row;
   align-items: center;
 }
 
 .bento-tile.featured .bento-label {
-  color: #94A3B8;
+  color: #CCFBF1;
 }
 
 .bento-tile.featured .bento-val {
-  color: #2DD4BF;
+  color: #FFFFFF;
   font-size: 40px;
 }
 
@@ -3716,6 +3716,10 @@ a.btn:hover {
     grid-column: span 1 !important;
     flex-direction: column;
     align-items: flex-start !important;
+  }
+
+  .bento-meta-right {
+    text-align: left !important;
   }
 
   .hero-search-box .search-input-wrap {
