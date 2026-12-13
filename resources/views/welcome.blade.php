@@ -44,8 +44,8 @@
 
             <div class="landing-nav-actions">
                 <button class="ibtn" data-theme-toggle aria-label="Ganti tema">{!! \App\Support\Icon::svg('moon') !!}</button>
-                <a href="{{ route('login') }}" class="btn ghost">Masuk Akun</a>
-                <a href="{{ route('register') }}" class="btn pri">Daftar Peminjam</a>
+                <a href="{{ route('login') }}" class="btn ghost">Masuk<span class="hide-xs"> Akun</span></a>
+                <a href="{{ route('register') }}" class="btn pri">Daftar<span class="hide-xs"> Peminjam</span></a>
             </div>
         </div>
     </header>
