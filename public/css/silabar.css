@@ -3429,19 +3429,19 @@ a.btn:hover {
 }
 
 .sop-bento-card.dark {
-  background: #0F172A;
-  color: #F8FAFC;
-  border-color: #1E293B;
+  background: var(--pri);
+  color: #FFFFFF;
+  border-color: var(--pri-d);
 }
 
 .sop-bento-card.dark p {
-  color: #94A3B8;
+  color: #CCFBF1;
 }
 
 .sop-bento-card.dark .sop-num {
-  color: #2DD4BF;
-  border-color: rgba(45, 212, 191, 0.25);
-  background: rgba(45, 212, 191, 0.08);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .sop-num {
