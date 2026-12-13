@@ -47,8 +47,8 @@
                     @foreach ($detail['checks'] as $c)<div class="chk {{ $c['ok'] ? 'ok' : 'no' }}"><span class="ic">{{ $c['ok'] ? '✓' : '✕' }}</span><div><b>{{ $c['item']->name }} ×{{ $c['qty'] }}</b><div class="xs muted">Tersedia {{ $c['a']['avail'] }} dari {{ $c['a']['usable'] }} pada {{ $loan->start_at->translatedFormat('j M') }} sampai {{ $loan->due_at->translatedFormat('j M') }}</div></div></div>@endforeach
                     <dl class="kv" style="margin-top:8px"><dt>Jadwal</dt><dd>{{ Fmt::dt($loan->start_at) }} sampai {{ Fmt::dt($loan->due_at) }}</dd><dt>Tujuan</dt><dd>{{ $loan->purpose }}</dd></dl>
                     <hr class="dash">
-                    <div class="row" style="align-items:flex-end">
-                        <form method="POST" action="{{ route('staff.approvals.reject', $loan) }}" style="flex:1" class="row">@csrf
+                    <div class="row wrap" style="align-items:flex-end">
+                        <form method="POST" action="{{ route('staff.approvals.reject', $loan) }}" style="flex:1;min-width:220px" class="row wrap">@csrf
                             <div class="field" style="flex:1;margin:0"><label for="reason">Alasan jika ditolak</label><input class="in" id="reason" name="reason" placeholder="Wajib diisi saat menolak"></div><button class="btn bad">Tolak</button></form>
                         <form method="POST" action="{{ route('staff.approvals.approve', $loan) }}">@csrf<button class="btn pri">Setujui dan cadangkan stok</button></form>
                     </div>

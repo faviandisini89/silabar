@@ -34,7 +34,7 @@
             <div style="max-width:150px"><div class="b">Trust score</div><div class="xs muted">Naik kalau kamu mengembalikan tepat waktu. @if (app(\App\Services\SettingsService::class)->bool('loan.auto_approve')) Di atas {{ app(\App\Services\SettingsService::class)->int('loan.auto_approve_trust') }}, barang berisiko rendah disetujui otomatis.@endif</div></div>
         </div>
     </section>
-    <section class="c5" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <section class="c5 kpi-grid-2">
         <div class="panel kpi"><span class="l">Total peminjaman</span><span class="v" data-count="{{ $kpi['total'] }}">0</span></div>
         <div class="panel kpi"><span class="l">Tepat waktu</span><span class="v" data-count="{{ round($kpi['on_time'] * 100) }}" data-fmt="pct">0</span></div>
         <div class="panel kpi warn"><span class="l">Tiket aktif</span><span class="v" data-count="{{ $active->count() }}">0</span></div>

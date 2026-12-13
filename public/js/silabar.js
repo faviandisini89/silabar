@@ -100,6 +100,7 @@
       document.documentElement.dataset.theme = nx; try { localStorage.setItem('silabar-theme', nx); } catch (er) {} return;
     }
     if ((t = e.target.closest('[data-menu]'))) { $('#side').classList.toggle('open'); return; }
+    if (!e.target.closest('#side') && $('#side') && $('#side').classList.contains('open')) { $('#side').classList.remove('open'); }
     if ((t = e.target.closest('[data-pop]'))) {
       var p = document.getElementById(t.dataset.pop), was = p.classList.contains('hidden');
       $$('.pop').forEach(function (x) { x.classList.add('hidden'); }); if (was) p.classList.remove('hidden'); return;

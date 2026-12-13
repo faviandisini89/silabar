@@ -16,7 +16,7 @@
     <section class="panel c4"><h3 style="margin-bottom:10px">Ambang rekomendasi pengadaan</h3>
         {!! $num('procure.min_unmet', 'Minimal permintaan gagal') !!}{!! $num('procure.min_users', 'Minimal peminjam berbeda') !!}{!! $num('procure.fill_below', 'Atau fill rate di bawah (%)') !!}{!! $num('procure.window_days', 'Jendela analisis (hari)') !!}{!! $num('procure.maint_share', 'Ambang unit rusak (%)') !!}</section>
     <section class="panel c8"><h3 style="margin-bottom:10px">Bobot skor prioritas</h3>
-        <div class="two" style="grid-template-columns:repeat(4,1fr)">{!! $num('procure.w_unmet', 'Permintaan gagal', '0.05') !!}{!! $num('procure.w_users', 'Peminjam terdampak', '0.05') !!}{!! $num('procure.w_util', 'Utilisasi', '0.05') !!}{!! $num('procure.w_trend', 'Tren', '0.05') !!}</div>
+        <div class="grid-4">{!! $num('procure.w_unmet', 'Permintaan gagal', '0.05') !!}{!! $num('procure.w_users', 'Peminjam terdampak', '0.05') !!}{!! $num('procure.w_util', 'Utilisasi', '0.05') !!}{!! $num('procure.w_trend', 'Tren', '0.05') !!}</div>
         <div class="row" style="margin-top:6px"><span class="hint sp">Idealnya jumlah bobot 1,0. Layanan Python membaca nilai ini saat analisis berikutnya.</span><button class="btn pri">Simpan pengaturan</button></div></section>
 </form>
 <div class="g" style="margin-top:16px">

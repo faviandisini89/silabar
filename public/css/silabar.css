@@ -113,12 +113,14 @@
 
 html {
   height: 100%;
+  overflow-x: hidden;
   scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px)
 }
 
 body {
   margin: 0;
   min-height: 100%;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--body);
@@ -2604,8 +2606,21 @@ table.t tbody tr:hover {
     position: fixed;
     left: 12px;
     right: 12px;
-    width: auto;
+    width: auto !important;
     top: 70px
+  }
+
+  .top > div {
+    min-width: 0;
+  }
+
+  .seg {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 
   .split .tabs {
@@ -2615,6 +2630,117 @@ table.t tbody tr:hover {
   .split .tabs button {
     padding: 8px 9px;
     font-size: 13.5px
+  }
+}
+
+.kpi-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bento-tile.full-span {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .two,
+  .grid-4,
+  .kpi-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .igrid,
+  .landing-items-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-top-notice .container-inner {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    padding: 8px 16px !important;
+  }
+
+  .landing-nav-inner {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .landing-brand-sub {
+    display: none;
+  }
+
+  .landing-nav-actions {
+    gap: 6px;
+  }
+
+  .landing-nav-actions .btn {
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+
+  .hero-editorial {
+    padding: 32px 16px 36px;
+  }
+
+  .hero-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-tile.featured,
+  .bento-tile.full-span {
+    grid-column: span 1 !important;
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+
+  .hero-search-box .search-input-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .auth-form-panel {
+    padding: 24px 16px;
+  }
+
+  .auth-card-clean {
+    padding: 24px 18px;
+  }
+
+  .auth-tab-btn {
+    padding: 8px 10px;
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .ticket {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket .ts {
+    border-left: 0;
+    border-top: 2px dashed var(--line);
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 12px 16px;
+  }
+
+  .modal {
+    padding: 18px 16px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

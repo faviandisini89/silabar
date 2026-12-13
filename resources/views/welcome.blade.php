@@ -32,7 +32,7 @@
                 {!! \App\Support\Icon::logo(32) !!}
                 <div style="display:flex; flex-direction:column; line-height:1.2;">
                     <span>SILABAR</span>
-                    <span style="font-size:10.5px; font-weight:600; color:var(--muted); letter-spacing:0.02em; font-family:'Plus Jakarta Sans', sans-serif;">Inventaris Sarpras Kampus</span>
+                    <span class="landing-brand-sub" style="font-size:10.5px; font-weight:600; color:var(--muted); letter-spacing:0.02em; font-family:'Plus Jakarta Sans', sans-serif;">Inventaris Sarpras Kampus</span>
                 </div>
             </a>
 
@@ -92,7 +92,7 @@
                     <span class="bento-label">Peminjaman Aktif</span>
                     <b class="bento-val">{{ $stat['running_loans'] }}</b>
                 </div>
-                <div class="bento-tile" style="grid-column: span 2; flex-direction:row; align-items:center;">
+                <div class="bento-tile full-span">
                     <span class="bento-label">Transaksi Sukses Selesai</span>
                     <b class="bento-val" style="font-size:24px;">{{ $stat['returned_loans'] }}</b>
                 </div>
