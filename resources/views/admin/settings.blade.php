@@ -10,7 +10,8 @@
     <section class="panel c4"><h3 style="margin-bottom:10px">Aturan peminjaman</h3>
         <label class="check-row" style="margin-bottom:10px"><input type="checkbox" name="loan_auto_approve" value="1" {{ $s['loan.auto_approve'] ? 'checked' : '' }}> Setujui otomatis peminjam tepercaya</label>
         {!! $num('loan.auto_approve_trust', 'Trust score minimal', '1', 'Berlaku untuk barang yang biasanya perlu persetujuan.') !!}
-        {!! $num('loan.grace_hours', 'Masa tenggang tidak diambil (jam)', '1', 'Tiket disetujui yang tidak diambil dibatalkan otomatis.') !!}</section>
+        {!! $num('loan.grace_hours', 'Masa tenggang tidak diambil (jam)', '1', 'Tiket disetujui yang tidak diambil dibatalkan otomatis.') !!}
+        {!! $num('loan.max_qty_per_item', 'Maksimal unit per barang per pengajuan', '1', 'Membatasi jumlah unit agar satu peminjam tidak memborong seluruh stok.') !!}</section>
     <section class="panel c4"><h3 style="margin-bottom:10px">Tarif denda</h3>
         {!! $num('penalty.late_per_day', 'Terlambat (Rp per unit per hari)', '500') !!}{!! $num('penalty.damaged_pct', 'Rusak (% nilai ganti)') !!}<p class="hint">Hilang dikenai 100% nilai ganti.</p></section>
     <section class="panel c4"><h3 style="margin-bottom:10px">Ambang rekomendasi pengadaan</h3>

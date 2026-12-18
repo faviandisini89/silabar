@@ -11,7 +11,7 @@ use Illuminate\Support\Carbon;
 
 class RequestValidator
 {
-    public function __construct(private AvailabilityService $availability)
+    public function __construct(private AvailabilityService $availability, private SettingsService $settings)
     {
     }
 
@@ -32,7 +32,9 @@ class RequestValidator
             ];
         }
 
-        return RequestChecker::check($prepared, $start->timestamp, $end->timestamp, $skipPenalty ? 0 : $user->unpaidAmount());
+        $maxQty = max(1, $this->settings->int('loan.max_qty_per_item'));
+
+        return RequestChecker::check($prepared, $start->timestamp, $end->timestamp, $skipPenalty ? 0 : $user->unpaidAmount(), $maxQty);
     }
 
     /** Persist every "stock" or "schedule" failure so the analysis can learn from missed demand. */

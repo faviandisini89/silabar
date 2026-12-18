@@ -108,7 +108,7 @@
     if (!e.target.closest('.pop')) $$('.pop').forEach(function (x) { x.classList.add('hidden'); });
     if ((t = e.target.closest('[data-close]'))) { closeModal(); return; }
     if ((t = e.target.closest('[data-print]'))) { try { window.print(); } catch (er) { toast('Gunakan Ctrl+P untuk mencetak.', true); } return; }
-    if ((t = e.target.closest('[data-step]'))) { var i = $(t.dataset.target); i.value = Math.max(+i.min || 0, (+i.value || 0) + (+t.dataset.step)); i.dispatchEvent(new Event('change', { bubbles: true })); return; }
+    if ((t = e.target.closest('[data-step]'))) { var i = $(t.dataset.target), nx = (+i.value || 0) + (+t.dataset.step); i.value = Math.min(+i.max || Infinity, Math.max(+i.min || 0, nx)); i.dispatchEvent(new Event('change', { bubbles: true })); return; }
     if ((t = e.target.closest('[data-calendar]'))) { calendar(t.dataset.calendar, t.dataset.title || 'Kalender', 0); return; }
     if ((t = e.target.closest('[data-cal]'))) { var ov = $('#ov'); calendar(ov.dataset.url, ov.dataset.title, +t.dataset.cal); return; }
     if ((t = e.target.closest('[data-qr-big]'))) {

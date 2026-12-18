@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Katalog')
 @section('subtitle', 'Pilih barang sesuai jadwalmu')
-@php use App\Support\Fmt; @endphp
+@php use App\Support\Fmt; $maxQty = max(1, app(\App\Services\SettingsService::class)->int('loan.max_qty_per_item')); @endphp
 @section('content')
 <div class="cat-wrap">
     <div>
@@ -44,7 +44,7 @@
                         <form method="POST" action="{{ route('cart.add') }}" class="row" style="margin-top:auto">
                             @csrf <input type="hidden" name="item_id" value="{{ $it->id }}">
                             @if ($a['avail'] > 0)
-                                <div class="qty"><button type="button" data-step="-1" data-target="#q-{{ $it->id }}" aria-label="Kurangi">−</button><input id="q-{{ $it->id }}" name="qty" type="number" min="1" value="{{ $cartQty[$it->id] ?? 1 }}" aria-label="Jumlah"><button type="button" data-step="1" data-target="#q-{{ $it->id }}" aria-label="Tambah">+</button></div>
+                                <div class="qty"><button type="button" data-step="-1" data-target="#q-{{ $it->id }}" aria-label="Kurangi">−</button><input id="q-{{ $it->id }}" name="qty" type="number" min="1" max="{{ min($maxQty, $a['avail']) }}" value="{{ min($maxQty, $cartQty[$it->id] ?? 1) }}" aria-label="Jumlah"><button type="button" data-step="1" data-target="#q-{{ $it->id }}" aria-label="Tambah">+</button></div>
                                 <button class="btn pri sm sp">{{ isset($cartQty[$it->id]) ? 'Perbarui' : 'Tambah' }}</button>
                             @else
                                 <input type="hidden" name="qty" value="1">
@@ -67,7 +67,7 @@
                     <div class="ln">
                         <div style="flex:1;min-width:0"><div class="b sm">{{ $it->name }}</div><div class="xs muted">{{ $it->max_loan_days }} hari maks</div></div>
                         <form method="POST" action="{{ route('cart.update', $it) }}" class="row" style="gap:4px">@csrf @method('PATCH')
-                            <div class="qty"><input name="qty" type="number" min="1" value="{{ $cartQty[$it->id] }}" aria-label="Jumlah" onchange="this.form.submit()"></div></form>
+                            <div class="qty"><input name="qty" type="number" min="1" max="{{ $maxQty }}" value="{{ $cartQty[$it->id] }}" aria-label="Jumlah" onchange="this.form.submit()"></div></form>
                         <form method="POST" action="{{ route('cart.remove', $it) }}">@csrf @method('DELETE')<button class="ibtn" style="width:30px;height:30px" aria-label="Hapus">{!! \App\Support\Icon::svg('x', 15) !!}</button></form>
                     </div>
                 @endforeach
@@ -83,7 +83,7 @@
             @endif
         </section>
         <div class="sticky-note"><b>Gagal dapat barang?</b><br>Permintaan yang tidak terpenuhi dicatat otomatis, jadi Admin tahu barang apa yang perlu ditambah.</div>
-        <section class="panel flat"><h3 style="font-size:15px;margin-bottom:6px">Sebelum mengajukan</h3><ul class="sm" style="margin:0;padding-left:18px"><li>Sistem memeriksa stok, jadwal, denda, dan durasi.</li><li>Barang bertanda kuning menunggu Petugas.</li><li>Kamu mendapat tiket QR untuk mengambil barang.</li></ul></section>
+        <section class="panel flat"><h3 style="font-size:15px;margin-bottom:6px">Sebelum mengajukan</h3><ul class="sm" style="margin:0;padding-left:18px"><li>Maksimal <b>{{ $maxQty }} unit</b> per barang dalam satu pengajuan.</li><li>Sistem memeriksa stok, jadwal, denda, dan durasi.</li><li>Barang bertanda kuning menunggu Petugas.</li><li>Kamu mendapat tiket QR untuk mengambil barang.</li></ul></section>
     </aside>
 </div>
 @endsection

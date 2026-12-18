@@ -12,7 +12,7 @@ final class RequestChecker
      * @param  list<array{item_id:int,name:string,qty:int,max_days:int,usable:int,reserved:int}>  $lines
      * @return array{ok:bool,fails:list<array>,ck:array<string,bool>}
      */
-    public static function check(array $lines, int $startTs, int $endTs, float $unpaidAmount): array
+    public static function check(array $lines, int $startTs, int $endTs, float $unpaidAmount, ?int $maxQtyPerItem = null): array
     {
         $fails = [];
         $ck = ['range' => true, 'penalty' => true, 'stock' => true, 'conflict' => true, 'duration' => true];
@@ -27,6 +27,10 @@ final class RequestChecker
         }
         $days = LoanRules::days($startTs, $endTs);
         foreach ($lines as $ln) {
+            if ($maxQtyPerItem !== null && $maxQtyPerItem > 0 && $ln['qty'] > $maxQtyPerItem) {
+                $ck['stock'] = false;
+                $fails[] = ['code' => 'max_qty_exceeded', 'item_id' => $ln['item_id'], 'qty' => $ln['qty'], 'avail' => max(0, $ln['usable'] - $ln['reserved']), 'msg' => "{$ln['name']}: maksimal {$maxQtyPerItem} unit per pengajuan (kamu meminta {$ln['qty']})."];
+            }
             if ($endTs > $startTs && $days > $ln['max_days']) {
                 $ck['duration'] = false;
                 $fails[] = ['code' => 'max_duration_exceeded', 'item_id' => $ln['item_id'], 'msg' => "{$ln['name']}: maksimal {$ln['max_days']} hari, kamu meminta {$days} hari."];

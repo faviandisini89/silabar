@@ -21,6 +21,7 @@ return [
         'loan.auto_approve' => true,
         'loan.auto_approve_trust' => 85,
         'loan.grace_hours' => 24,
+        'loan.max_qty_per_item' => 3,
         'penalty.late_per_day' => 2000,
         'penalty.damaged_pct' => 30,
         'procure.min_unmet' => 5,
