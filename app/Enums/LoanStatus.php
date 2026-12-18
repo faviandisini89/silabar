@@ -40,7 +40,7 @@ enum LoanStatus: string
     /** Statuses that hold stock for their time window. */
     public static function reserving(): array
     {
-        return [self::Approved, self::Borrowed, self::Overdue, self::Returned];
+        return [self::Pending, self::Approved, self::Borrowed, self::Overdue, self::Returned];
     }
 
     public static function active(): array

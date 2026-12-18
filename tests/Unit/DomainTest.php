@@ -27,9 +27,9 @@ class DomainTest extends TestCase
         $this->assertTrue(LoanStatus::Returned->isTerminal());
     }
 
-    public function test_only_confirmed_loans_reserve_stock(): void
+    public function test_reserving_loans_hold_stock(): void
     {
-        $this->assertSame(['approved', 'borrowed', 'overdue', 'returned'], LoanStatus::values(LoanStatus::reserving()));
+        $this->assertSame(['pending', 'approved', 'borrowed', 'overdue', 'returned'], LoanStatus::values(LoanStatus::reserving()));
     }
 
     public function test_reservation_sweep(): void
