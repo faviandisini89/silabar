@@ -23,6 +23,15 @@ class GenericNotification extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)->subject('SILABAR: '.mb_strimwidth($this->text, 0, 60, '...'))->line($this->text);
+        $mail = (new MailMessage)
+            ->subject('SILABAR: '.mb_strimwidth($this->text, 0, 60, '...'))
+            ->greeting('Halo, '.$notifiable->name)
+            ->line($this->text);
+
+        if ($this->route && \Illuminate\Support\Facades\Route::has($this->route)) {
+            $mail->action('Buka SILABAR', route($this->route));
+        }
+
+        return $mail->line('Terima kasih telah menggunakan layanan SILABAR.');
     }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Borrower;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LoanDocumentController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Staff;
 use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,11 @@ Route::get('/', [LandingController::class, 'index'])->name('root');
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:8,1')->name('login.post');
+    Route::get('/masuk/token', [AuthController::class, 'showTokenForm'])->name('login.token');
+    Route::post('/masuk/token', [AuthController::class, 'sendLoginToken'])->middleware('throttle:5,1')->name('login.token.send');
+    Route::post('/masuk/token/verifikasi', [AuthController::class, 'verifyLoginToken'])->middleware('throttle:8,1')->name('login.token.verify');
+    Route::get('/auth/google', [AuthController::class, 'redirectGoogle'])->name('login.google');
+    Route::get('/auth/google/callback', [AuthController::class, 'callbackGoogle'])->name('login.google.callback');
     Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/daftar', [AuthController::class, 'register'])->middleware('throttle:6,1')->name('register.post');
 });
@@ -24,6 +30,8 @@ Route::middleware('guest')->group(function () {
 /* ---------- any signed-in user ---------- */
 Route::middleware('auth')->group(function () {
     Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
 
     Route::get('/notifikasi', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifikasi/baca', [NotificationController::class, 'readAll'])->name('notifications.read');

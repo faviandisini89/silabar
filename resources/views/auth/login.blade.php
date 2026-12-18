@@ -105,6 +105,23 @@
                     Masuk ke Sistem
                 </button>
             </form>
+
+            <div style="display:flex; align-items:center; gap:12px; margin:18px 0 14px; color:var(--muted); font-size:12px;">
+                <span style="flex:1; height:1px; background:var(--line);"></span>
+                <span>atau masuk dengan</span>
+                <span style="flex:1; height:1px; background:var(--line);"></span>
+            </div>
+
+            <div class="stack" style="gap:10px;">
+                <a href="{{ route('login.google') }}" class="btn btn-block" style="padding:10px 16px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-2H12z"/></svg>
+                    Lanjutkan dengan Google
+                </a>
+                <a href="{{ route('login.token') }}" class="btn ghost btn-block" style="padding:10px 16px; border:1px solid var(--line);">
+                    {!! \App\Support\Icon::svg('scroll', 16) !!}
+                    Masuk dengan Token Email (OTP)
+                </a>
+            </div>
         </div>
         </div>
     </main>

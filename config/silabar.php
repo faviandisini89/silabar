@@ -11,7 +11,7 @@ return [
         'timeout' => (int) env('ANALYTICS_TIMEOUT', 180),
     ],
 
-    'mail_notifications' => (bool) env('SILABAR_MAIL_NOTIFICATIONS', false),
+    'mail_notifications' => (bool) env('SILABAR_MAIL_NOTIFICATIONS', env('MAIL_MAILER', 'log') !== 'log'),
 
     /*
     | Defaults for every setting an Admin can change in the UI (stored in the `settings` table).

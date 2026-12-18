@@ -60,6 +60,7 @@
                 <button class="ibtn b" data-pop="pop-user" aria-label="Akun" style="font-family:var(--disp)">{{ $me->initials() }}</button>
                 <div class="pop hidden" id="pop-user" style="width:250px">
                     <div class="nt"><div><b>{{ $me->name }}</b><div class="xs muted">{{ $me->email }}</div></div></div>
+                    <a class="nt" href="{{ route('profile.edit') }}" style="text-decoration:none;color:inherit;align-items:center">{!! \App\Support\Icon::svg('user', 16) !!} Profil saya</a>
                     <form method="POST" action="{{ route('logout') }}" class="nt" style="padding:0">@csrf
                         <button class="btn ghost" style="width:100%;justify-content:flex-start;border-radius:0">{!! \App\Support\Icon::svg('logout', 16) !!} Keluar</button></form>
                 </div>
